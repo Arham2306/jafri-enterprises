@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Jafri Enterprises — Luxury Leather Maison Design System
+   All colors HSL. Quiet luxury, warm tactile palette.
+*/
+
+@layer base {
+  :root {
+    /* Core surfaces */
+    --background: 36 38% 93%;            /* Parchment Ivory #F5EFE6 */
+    --foreground: 22 25% 13%;            /* Dark Espresso #2B1D16 */
+
+    --card: 36 38% 96%;
+    --card-foreground: 22 25% 13%;
+
+    --popover: 36 38% 96%;
+    --popover-foreground: 22 25% 13%;
+
+    /* Brand palette */
+    --espresso: 22 25% 13%;              /* #2B1D16 */
+    --espresso-foreground: 36 38% 93%;
+    --cognac: 22 49% 32%;                /* #7B4B2A */
+    --cognac-foreground: 36 38% 93%;
+    --saddle: 25 39% 50%;                /* #B07A4F */
+    --chestnut: 23 40% 39%;              /* #8A5A3B */
+    --camel: 28 43% 60%;                 /* #C69C6D */
+    --bronze: 32 35% 41%;                /* #8C6A43 */
+    --ivory: 36 38% 93%;                 /* #F5EFE6 */
+    --olive: 56 16% 32%;                 /* #5D5A43 */
+
+    /* Semantic */
+    --primary: 22 25% 13%;               /* espresso */
+    --primary-foreground: 36 38% 93%;
+
+    --secondary: 36 32% 88%;
+    --secondary-foreground: 22 25% 13%;
+
+    --muted: 35 22% 84%;
+    --muted-foreground: 22 18% 32%;
+
+    --accent: 32 35% 41%;                /* bronze */
+    --accent-foreground: 36 38% 93%;
+
+    --destructive: 0 65% 38%;
+    --destructive-foreground: 36 38% 93%;
+
+    --border: 30 22% 78%;
+    --input: 30 22% 78%;
+    --ring: 22 49% 32%;
+
+    --radius: 0.125rem;
+
+    /* Gradients */
+    --gradient-leather: linear-gradient(135deg, hsl(var(--cognac)) 0%, hsl(var(--chestnut)) 50%, hsl(var(--espresso)) 100%);
+    --gradient-warm: linear-gradient(180deg, hsl(36 38% 96%) 0%, hsl(35 28% 88%) 100%);
+    --gradient-espresso: linear-gradient(180deg, hsl(22 25% 13%) 0%, hsl(22 30% 9%) 100%);
+    --gradient-bronze-line: linear-gradient(90deg, transparent 0%, hsl(var(--bronze)) 50%, transparent 100%);
+    --gradient-hero-veil: linear-gradient(180deg, hsl(22 25% 13% / 0.2) 0%, hsl(22 25% 13% / 0.55) 60%, hsl(22 25% 13% / 0.85) 100%);
+
+    /* Shadows */
+    --shadow-soft: 0 20px 60px -20px hsl(22 25% 13% / 0.25);
+    --shadow-elegant: 0 30px 80px -30px hsl(22 49% 32% / 0.45);
+    --shadow-bronze: 0 0 0 1px hsl(var(--bronze) / 0.4), 0 20px 40px -20px hsl(var(--bronze) / 0.3);
+
+    /* Motion */
+    --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+
+    /* Sidebar (kept for shadcn compatibility) */
+    --sidebar-background: 36 38% 93%;
+    --sidebar-foreground: 22 25% 13%;
+    --sidebar-primary: 22 25% 13%;
+    --sidebar-primary-foreground: 36 38% 93%;
+    --sidebar-accent: 35 22% 84%;
+    --sidebar-accent-foreground: 22 25% 13%;
+    --sidebar-border: 30 22% 78%;
+    --sidebar-ring: 22 49% 32%;
+  }
+
+  .dark {
+    --background: 22 30% 9%;
+    --foreground: 36 38% 93%;
+    --card: 22 30% 11%;
+    --card-foreground: 36 38% 93%;
+    --popover: 22 30% 11%;
+    --popover-foreground: 36 38% 93%;
+    --primary: 36 38% 93%;
+    --primary-foreground: 22 25% 13%;
+    --secondary: 22 25% 18%;
+    --secondary-foreground: 36 38% 93%;
+    --muted: 22 20% 18%;
+    --muted-foreground: 35 20% 70%;
+    --accent: 32 40% 50%;
+    --accent-foreground: 22 25% 13%;
+    --destructive: 0 65% 38%;
+    --destructive-foreground: 36 38% 93%;
+    --border: 22 20% 22%;
+    --input: 22 20% 22%;
+    --ring: 32 40% 50%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-feature-settings: 'ss01', 'cv01';
+  }
+  h1, h2, h3, h4, .font-serif {
+    font-family: 'Cormorant Garamond', 'Times New Roman', serif;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+
+  /* Editorial selection */
+  ::selection { background: hsl(var(--bronze) / 0.3); color: hsl(var(--espresso)); }
+}
+
+@layer components {
+  /* Bronze hairline divider */
+  .bronze-line {
+    height: 1px;
+    background: var(--gradient-bronze-line);
+  }
+  .bronze-line-solid {
+    height: 1px;
+    background: hsl(var(--bronze) / 0.5);
+  }
+
+  /* Eyebrow label — small tracked uppercase */
+  .eyebrow {
+    @apply text-[0.7rem] uppercase tracking-[0.32em] text-[hsl(var(--bronze))] font-medium;
+  }
+
+  /* Editorial display */
+  .display-serif {
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 0.95;
+  }
+
+  /* Underline slide link */
+  .link-underline {
+    @apply relative inline-block pb-1 text-[hsl(var(--espresso))];
+  }
+  .link-underline::after {
+    content: '';
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 100%;
+    height: 1px;
+    background: hsl(var(--bronze));
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.6s var(--ease-luxury);
+  }
+  .link-underline:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  /* Slow image hover zoom */
+  .img-zoom { overflow: hidden; }
+  .img-zoom img {
+    transition: transform 1.6s var(--ease-luxury), filter 1.2s var(--ease-luxury);
+  }
+  .img-zoom:hover img {
+    transform: scale(1.06);
+    filter: brightness(1.05);
+  }
+
+  /* Reveal on scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 1s var(--ease-luxury), transform 1s var(--ease-luxury);
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@layer utilities {
+  .bg-gradient-leather { background: var(--gradient-leather); }
+  .bg-gradient-warm    { background: var(--gradient-warm); }
+  .bg-gradient-espresso{ background: var(--gradient-espresso); }
+  .bg-hero-veil        { background: var(--gradient-hero-veil); }
+  .shadow-soft         { box-shadow: var(--shadow-soft); }
+  .shadow-elegant      { box-shadow: var(--shadow-elegant); }
+  .text-balance        { text-wrap: balance; }
+}
