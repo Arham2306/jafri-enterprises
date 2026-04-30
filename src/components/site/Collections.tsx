@@ -66,7 +66,7 @@ const Collections = () => {
   return (
     <section id="collections" className="bg-ivory">
       {/* Section intro */}
-      <div className="container py-28 md:py-40">
+      <div className="container py-16 md:py-40">
         <div className="grid lg:grid-cols-12 gap-12 items-end">
           <div className="lg:col-span-7 reveal">
             <p className="eyebrow mb-6">The Collections</p>
@@ -95,7 +95,7 @@ const Collections = () => {
               key={c.n}
               className={`relative ${i % 2 === 0 ? "bg-ivory" : "bg-gradient-warm"}`}
             >
-              <div className="container py-20 md:py-28">
+              <div className="container py-12 md:py-28">
                 <div
                   className={`grid lg:grid-cols-12 gap-10 lg:gap-20 items-center ${
                     reversed ? "lg:[&>*:first-child]:order-2" : ""
@@ -103,7 +103,7 @@ const Collections = () => {
                 >
                   {/* Image */}
                   <div className="lg:col-span-7 reveal">
-                    <div className="img-zoom relative">
+                    <div className="img-zoom relative overflow-hidden">
                       <img
                         src={c.image}
                         alt={c.title}
@@ -112,7 +112,9 @@ const Collections = () => {
                         height={1200}
                         className="w-full h-[420px] md:h-[600px] object-cover shadow-elegant"
                       />
-                      <span className="absolute top-6 left-6 font-serif text-ivory/90 text-sm tracking-[0.4em]">
+                      {/* Gradient for number contrast */}
+                      <div className="absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/60 to-transparent pointer-events-none" />
+                      <span className="absolute top-6 left-6 font-serif text-ivory/90 text-sm tracking-[0.4em] z-10">
                         N° {c.n}
                       </span>
                     </div>
@@ -134,11 +136,11 @@ const Collections = () => {
                     <p className="mt-8 text-xs uppercase tracking-[0.28em] text-bronze">
                       {c.meta}
                     </p>
-                    <div className="mt-10 flex flex-wrap gap-4">
-                      <Button asChild variant="maison" size="default">
+                    <div className="mt-10 flex flex-wrap items-center gap-4">
+                      <Button asChild variant="maison" size="default" className="hover:-translate-y-1 transition-transform duration-300">
                         <a href="#rfq">Request Details</a>
                       </Button>
-                      <a href="#rfq" className="link-underline text-xs uppercase tracking-[0.28em]">
+                      <a href="#rfq" className="link-underline text-xs uppercase tracking-[0.28em] hover:text-espresso transition-colors duration-300">
                         Order Sample Kit
                       </a>
                     </div>

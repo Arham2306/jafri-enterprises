@@ -32,7 +32,7 @@ const DIVISIONS = [
 
 const Divisions = () => {
   return (
-    <section id="divisions" className="bg-gradient-warm py-28 md:py-40">
+    <section id="divisions" className="bg-gradient-warm py-16 md:py-40">
       <div className="container">
         <div className="max-w-3xl mb-20 reveal">
           <p className="eyebrow mb-6">Our Divisions</p>

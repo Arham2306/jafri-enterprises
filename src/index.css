@@ -147,7 +147,7 @@
 
   /* Underline slide link */
   .link-underline {
-    @apply relative inline-block pb-1 text-[hsl(var(--espresso))];
+    @apply relative inline-block pb-[2px] text-[hsl(var(--espresso))];
   }
   .link-underline::after {
     content: '';

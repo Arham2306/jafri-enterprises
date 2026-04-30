@@ -23,7 +23,7 @@ const OFFICES = [
 
 const Contact = () => {
   return (
-    <section id="contact" className="bg-espresso text-ivory py-28 md:py-40">
+    <section id="contact" className="bg-espresso text-ivory py-16 md:py-40">
       <div className="container">
         <div className="grid lg:grid-cols-12 gap-16 items-end mb-20">
           <div className="lg:col-span-7 reveal">

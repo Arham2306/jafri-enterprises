@@ -18,7 +18,7 @@ const STATS = [
 
 const Trust = () => {
   return (
-    <section className="bg-ivory py-28 md:py-40">
+    <section className="bg-ivory py-16 md:py-40">
       <div className="container">
         <div className="max-w-3xl mb-20 reveal">
           <p className="eyebrow mb-6">Why Buyers Choose Jafri</p>

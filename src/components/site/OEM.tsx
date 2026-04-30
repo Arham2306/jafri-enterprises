@@ -10,7 +10,7 @@ const STEPS = [
 
 const OEM = () => {
   return (
-    <section id="oem" className="relative bg-espresso text-ivory py-28 md:py-40 overflow-hidden">
+    <section id="oem" className="relative bg-espresso text-ivory py-16 md:py-40 overflow-hidden">
       {/* subtle texture overlay */}
       <div
         className="absolute inset-0 opacity-[0.08] pointer-events-none mix-blend-screen"
@@ -55,10 +55,10 @@ const OEM = () => {
             </div>
 
             <div className="mt-12 flex flex-wrap gap-4">
-              <Button asChild variant="ivory" size="lg">
+              <Button asChild variant="ivory" size="lg" className="hover:-translate-y-1 transition-transform duration-300">
                 <a href="#rfq">Start a Bespoke Brief</a>
               </Button>
-              <Button asChild variant="bronze" size="lg" className="border-bronze text-ivory hover:text-ivory">
+              <Button asChild variant="bronze" size="lg" className="border-bronze text-ivory hover:text-ivory hover:-translate-y-1 transition-transform duration-300">
                 <a href="#rfq">Request Sample Kit</a>
               </Button>
             </div>
